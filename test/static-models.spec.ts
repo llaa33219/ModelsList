@@ -237,30 +237,52 @@ describe("static model imports", () => {
     expect(catalog.models.map(({ id }) => id)).toContain("z-ai/glm-5.3-flash");
   });
 
-  it("preserves documented qwen4-max-preview preview limits and efforts", () => {
+  it("retires qwen4-max-preview after the preview window", () => {
     const catalog = modelCatalogs["alibaba-token-plan-personal"];
     expect(catalog.type).toBe("static");
     if (catalog.type !== "static") return;
-    const model = catalog.models.find(({ id }) => id === "qwen4-max-preview");
-    expect(model).toEqual({
-      id: "qwen4-max-preview",
-      name: "qwen4-max-preview",
+    expect(catalog.models.map(({ id }) => id)).not.toContain("qwen4-max-preview");
+    const row = source.models.find((candidate) => candidate["모델 ID"] === "qwen4-max-preview");
+    expect(row?.상태).toBe("지원 종료");
+  });
+
+  it("registers glm-5.4 in the Z.AI Coding Plan", () => {
+    const catalog = modelCatalogs["zai-coding-plan"];
+    expect(catalog.type).toBe("static");
+    if (catalog.type !== "static") return;
+    expect(catalog.models.map(({ id }) => id)).toEqual([
+      "glm-5.3",
+      "glm-5.3-flash",
+      "glm-5.3-highspeed",
+      "glm-5.4",
+    ]);
+    expect(catalog.models.find(({ id }) => id === "glm-5.4")).toEqual({
+      id: "glm-5.4",
+      name: "glm-5.4",
       architecture: {
-        input_modalities: ["text", "image", "video"],
+        input_modalities: ["text", "image", "video", "file"],
         output_modalities: ["text"],
       },
       context_length: 1000000,
-      top_provider: { max_completion_tokens: 393216 },
+      top_provider: { max_completion_tokens: 131072 },
       reasoning: {
-        mandatory: false,
+        mandatory: true,
         default_enabled: true,
-        supported_efforts: ["low", "medium", "xhigh"],
-        default_effort: "xhigh",
+        supported_efforts: ["low", "high", "max"],
+        default_effort: "max",
       },
       reasoning_options: [
-        { type: "effort", values: ["low", "medium", "xhigh"] },
-        { type: "toggle" },
-        { type: "budget_tokens" },
+        {
+          type: "effort",
+          values: ["low", "high", "max"],
+          aliases: {
+            minimal: "low",
+            light: "low",
+            medium: "high",
+            xhigh: "max",
+            ultra: "max",
+          },
+        },
       ],
     });
   });
@@ -318,8 +340,8 @@ describe("static model imports", () => {
   });
 
   it("tracks the audited source row count", () => {
-    expect(source.row_count).toBe(204);
-    expect(source.models).toHaveLength(204);
+    expect(source.row_count).toBe(205);
+    expect(source.models).toHaveLength(205);
   });
 
   it("uses official NIM endpoint ceilings and explicit compatible supplements", () => {

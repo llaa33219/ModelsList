@@ -18,7 +18,6 @@ const regionModels = [
   "qwen3.8-flash",
   "qwen3.8-max",
   "qwen4-max",
-  "qwen4-max-preview",
 ];
 
 export const models: ModelDescriptor[] = qwencloudCatalog(regionModels);

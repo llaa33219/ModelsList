@@ -43,7 +43,6 @@ const membership: Readonly<Record<string, string[]>> = {
     "qwen3.8-flash",
     "qwen3.8-max",
     "qwen4-max",
-    "qwen4-max-preview",
   ],
 
   "qwencloud-token-plan-team": [
@@ -67,7 +66,6 @@ const membership: Readonly<Record<string, string[]>> = {
     "qwen3.8-flash",
     "qwen3.8-max",
     "qwen4-max",
-    "qwen4-max-preview",
   ],
 
   "qwencloud-payg-ap-southeast-1": [
@@ -434,11 +432,11 @@ describe("QwenCloud providers", () => {
     }
   });
 
-  it("single-sources qwen3.7-max, qwen4-max and qwen4-max-preview from the Alibaba catalog", () => {
-    for (const id of ["qwen3.7-max", "qwen4-max", "qwen4-max-preview"]) {
+  it("single-sources qwen3.7-max and qwen4-max from the Alibaba catalog", () => {
+    for (const id of ["qwen3.7-max", "qwen4-max"]) {
       const alibaba = byId(alibabaModels, id);
       expect(alibaba, id).toBeDefined();
-      // Both Token Plan catalogs contain all three reused IDs.
+      // Both Token Plan catalogs contain both reused IDs.
       expect(byId(personalModels, id), id).toBe(alibaba);
       expect(byId(teamModels, id), id).toBe(alibaba);
       // The payg regions only list qwen3.7-max and qwen4-max; wherever they
@@ -597,8 +595,8 @@ interface WorkerModel {
 
 // Published catalog sizes; must stay in sync with the modules above.
 const expectedCounts: Readonly<Record<string, number>> = {
-  "qwencloud-token-plan-personal": 14,
-  "qwencloud-token-plan-team": 21,
+  "qwencloud-token-plan-personal": 13,
+  "qwencloud-token-plan-team": 20,
   "qwencloud-payg-ap-southeast-1": 62,
   "qwencloud-payg-cn-beijing": 60,
   "qwencloud-payg-eu-central-1": 44,

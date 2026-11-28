@@ -2,13 +2,13 @@ import type { ModelDescriptor } from "../model-catalogs";
 import { models as alibabaModels } from "./alibaba-token-plan-personal";
 
 // QwenCloud catalogs share one descriptor map. Region/plan catalogs are ID lists
-// over this map. qwen3.7-max/qwen4-max/qwen4-max-preview are imported from
+// over this map. qwen3.7-max/qwen4-max are imported from
 // alibaba-token-plan-personal.ts — update them THERE. kimi-k2.5/k2.6/k2.7-code
 // output totals follow the Alibaba Token Plan Team slim rows. When QwenCloud
 // docs change a model, update the shared descriptor once; every catalog
 // containing that ID picks it up.
 
-// qwen3.7-max, qwen4-max and qwen4-max-preview are single-sourced from the
+// qwen3.7-max and qwen4-max are single-sourced from the
 // Alibaba Token Plan Personal catalog (identical characteristics; update there).
 function reuseFromAlibaba(id: string): ModelDescriptor {
   const model = alibabaModels.find((candidate) => candidate.id === id);
@@ -2255,7 +2255,6 @@ export const qwencloudModels: Record<string, ModelDescriptor> = {
   },
   "qwen3.7-max": reuseFromAlibaba("qwen3.7-max"),
   "qwen4-max": reuseFromAlibaba("qwen4-max"),
-  "qwen4-max-preview": reuseFromAlibaba("qwen4-max-preview"),
 };
 
 // Maps QwenCloud model IDs to their shared descriptors, applies per-region
