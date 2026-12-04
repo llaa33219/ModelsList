@@ -287,6 +287,32 @@ describe("static model imports", () => {
     });
   });
 
+  it("registers MiniMax-M4 in the MiniMax catalog", () => {
+    const catalog = modelCatalogs.minimax;
+    expect(catalog.type).toBe("static");
+    if (catalog.type !== "static") return;
+    expect(catalog.models.map(({ id }) => id)).toEqual(["MiniMax-M3", "MiniMax-M3.1-Flash", "MiniMax-M4"]);
+    expect(catalog.models.find(({ id }) => id === "MiniMax-M4")).toEqual({
+      id: "MiniMax-M4",
+      name: "MiniMax-M4",
+      architecture: {
+        input_modalities: ["text", "image", "video"],
+        output_modalities: ["text"],
+      },
+      context_length: 1000000,
+      top_provider: { max_completion_tokens: 262144 },
+      reasoning: {
+        mandatory: true,
+        default_enabled: true,
+        supported_efforts: ["low", "medium", "high", "xhigh", "max"],
+        default_effort: "max",
+      },
+      reasoning_options: [
+        { type: "effort", values: ["low", "medium", "high", "xhigh", "max"] },
+      ],
+    });
+  });
+
   it("preserves documented qwen4-max limits and efforts", () => {
     const catalog = modelCatalogs["alibaba-token-plan-personal"];
     expect(catalog.type).toBe("static");
@@ -340,8 +366,8 @@ describe("static model imports", () => {
   });
 
   it("tracks the audited source row count", () => {
-    expect(source.row_count).toBe(205);
-    expect(source.models).toHaveLength(205);
+    expect(source.row_count).toBe(206);
+    expect(source.models).toHaveLength(206);
   });
 
   it("uses official NIM endpoint ceilings and explicit compatible supplements", () => {
