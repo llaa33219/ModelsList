@@ -12,6 +12,7 @@ const regionModels = [
   "deepseek-v4.1-flash-1017",
   "glm-5.1",
   "glm-5.3",
+  "glm-5.4",
   "kimi-k2.5",
   "kimi-k2.7-code",
   "kimi-k3",

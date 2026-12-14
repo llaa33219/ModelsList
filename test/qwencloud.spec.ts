@@ -37,6 +37,7 @@ const membership: Readonly<Record<string, string[]>> = {
     "deepseek-v4.1-flash-1017",
     "glm-5.2",
     "glm-5.3",
+    "glm-5.4",
     "qwen3.6-flash",
     "qwen3.7-max",
     "qwen3.7-plus",
@@ -56,6 +57,7 @@ const membership: Readonly<Record<string, string[]>> = {
     "glm-5.1",
     "glm-5.2",
     "glm-5.3",
+    "glm-5.4",
     "kimi-k2.5",
     "kimi-k2.6",
     "kimi-k2.7-code",
@@ -82,6 +84,7 @@ const membership: Readonly<Record<string, string[]>> = {
     "glm-5.2-fast-preview",
     "glm-5.3",
     "glm-5.3-prime",
+    "glm-5.4",
     "kimi-k2.7-code",
     "kimi-k3",
     "kimi-k3.1-pro",
@@ -147,6 +150,7 @@ const membership: Readonly<Record<string, string[]>> = {
     "glm-5.2-fast-preview",
     "glm-5.3",
     "glm-5.3-prime",
+    "glm-5.4",
     "kimi-k2.5",
     "kimi-k2.6",
     "kimi-k2.7-code",
@@ -205,6 +209,7 @@ const membership: Readonly<Record<string, string[]>> = {
     "glm-5.1",
     "glm-5.2",
     "glm-5.3",
+    "glm-5.4",
     "kimi-k2.5",
     "kimi-k2.7-code",
     "kimi-k3",
@@ -250,6 +255,7 @@ const membership: Readonly<Record<string, string[]>> = {
     "deepseek-v4.1-flash-1017",
     "glm-5.2",
     "glm-5.3",
+    "glm-5.4",
     "kimi-k2.7-code",
     "kimi-k3",
     "kimi-k3.1-pro",
@@ -282,6 +288,7 @@ const membership: Readonly<Record<string, string[]>> = {
     "deepseek-v4.1-flash-1017",
     "glm-5.1",
     "glm-5.3",
+    "glm-5.4",
     "kimi-k2.5",
     "kimi-k2.7-code",
     "kimi-k3",
@@ -312,6 +319,7 @@ const membership: Readonly<Record<string, string[]>> = {
     "glm-5.1",
     "glm-5.2",
     "glm-5.3",
+    "glm-5.4",
     "kimi-k2.5",
     "kimi-k2.7-code",
     "kimi-k3",
@@ -530,6 +538,37 @@ describe("QwenCloud providers", () => {
       { type: "toggle" },
     ]);
 
+    // glm-5.4 is a toggle-only hybrid per the price page Mode column: no effort
+    // values, default effort, aliases or budget are documented for it.
+    const glm54 = byId(paygApSoutheast1Models, "glm-5.4");
+    expect(glm54).toEqual({
+      id: "glm-5.4",
+      name: "glm-5.4",
+      architecture: {
+        input_modalities: ["text", "image"],
+        output_modalities: ["text"],
+      },
+      context_length: 1048576,
+      top_provider: { max_completion_tokens: 131072 },
+      reasoning: {
+        mandatory: false,
+        default_enabled: true,
+        supported_efforts: [],
+        default_effort: null,
+      },
+      reasoning_options: [{ type: "toggle" }],
+    });
+
+    // The Token Plan catalogs and the standalone Alibaba copy carry the same values.
+    const glm54Expected = glm54 && { ...glm54 };
+    for (const [label, models] of [
+      ["qwencloud-token-plan-personal", personalModels],
+      ["qwencloud-token-plan-team", teamModels],
+      ["alibaba-token-plan-personal", alibabaModels],
+    ] as const) {
+      expect(byId(models, "glm-5.4"), label).toEqual(glm54Expected);
+    }
+
     const glm52 = byId(paygApSoutheast1Models, "glm-5.2");
     expect(glm52?.reasoning.default_effort).toBeNull();
 
@@ -595,14 +634,14 @@ interface WorkerModel {
 
 // Published catalog sizes; must stay in sync with the modules above.
 const expectedCounts: Readonly<Record<string, number>> = {
-  "qwencloud-token-plan-personal": 13,
-  "qwencloud-token-plan-team": 20,
-  "qwencloud-payg-ap-southeast-1": 62,
-  "qwencloud-payg-cn-beijing": 60,
-  "qwencloud-payg-eu-central-1": 44,
-  "qwencloud-payg-cn-hongkong": 28,
-  "qwencloud-payg-ap-northeast-1": 26,
-  "qwencloud-payg-us-east-1": 45,
+  "qwencloud-token-plan-personal": 14,
+  "qwencloud-token-plan-team": 21,
+  "qwencloud-payg-ap-southeast-1": 63,
+  "qwencloud-payg-cn-beijing": 61,
+  "qwencloud-payg-eu-central-1": 45,
+  "qwencloud-payg-cn-hongkong": 29,
+  "qwencloud-payg-ap-northeast-1": 27,
+  "qwencloud-payg-us-east-1": 46,
 };
 
 describe("QwenCloud worker endpoints", () => {

@@ -38,6 +38,7 @@ function reuseFromAlibaba(id: string): ModelDescriptor {
 // - qwen-plus-2024-12-20 / qwen-plus-2025-01-12 (Beijing price rows) are
 //   excluded: no model pages exist, i.e. incomplete metadata per repo
 //   convention.
+// - glm-5.4: price page Mode column says "Non-thinking and thinking modes" (all six regions); thinking.md, glm.md and every API reference omit glm-5.4 (no effort values, default, aliases or budget documented) -> hybrid with a toggle only, supported_efforts [], default_effort null.
 
 export const qwencloudModels: Record<string, ModelDescriptor> = {
   "MiniMax-M2.5": {
@@ -634,6 +635,34 @@ export const qwencloudModels: Record<string, ModelDescriptor> = {
           "max"
         ]
       },
+      {
+        "type": "toggle"
+      }
+    ]
+  },
+  "glm-5.4": {
+    "id": "glm-5.4",
+    "name": "glm-5.4",
+    "architecture": {
+      "input_modalities": [
+        "text",
+        "image"
+      ],
+      "output_modalities": [
+        "text"
+      ]
+    },
+    "context_length": 1048576,
+    "top_provider": {
+      "max_completion_tokens": 131072
+    },
+    "reasoning": {
+      "mandatory": false,
+      "default_enabled": true,
+      "supported_efforts": [],
+      "default_effort": null
+    },
+    "reasoning_options": [
       {
         "type": "toggle"
       }

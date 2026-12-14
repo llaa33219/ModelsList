@@ -12,6 +12,7 @@ const regionModels = [
   "deepseek-v4.1-flash-1017",
   "glm-5.2",
   "glm-5.3",
+  "glm-5.4",
   "qwen3.6-flash",
   "qwen3.7-max",
   "qwen3.7-plus",

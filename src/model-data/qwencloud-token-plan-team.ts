@@ -15,6 +15,7 @@ const regionModels = [
   "glm-5.1",
   "glm-5.2",
   "glm-5.3",
+  "glm-5.4",
   "kimi-k2.5",
   "kimi-k2.6",
   "kimi-k2.7-code",

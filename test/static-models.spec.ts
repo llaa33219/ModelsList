@@ -366,8 +366,8 @@ describe("static model imports", () => {
   });
 
   it("tracks the audited source row count", () => {
-    expect(source.row_count).toBe(206);
-    expect(source.models).toHaveLength(206);
+    expect(source.row_count).toBe(207);
+    expect(source.models).toHaveLength(207);
   });
 
   it("uses official NIM endpoint ceilings and explicit compatible supplements", () => {
