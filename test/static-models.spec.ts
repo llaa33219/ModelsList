@@ -287,11 +287,17 @@ describe("static model imports", () => {
     });
   });
 
-  it("registers MiniMax-M4 in the MiniMax catalog", () => {
+  it("registers MiniMax-M4, M4-Highspeed and DeepSeek-Flash in the MiniMax catalog", () => {
     const catalog = modelCatalogs.minimax;
     expect(catalog.type).toBe("static");
     if (catalog.type !== "static") return;
-    expect(catalog.models.map(({ id }) => id)).toEqual(["MiniMax-M3", "MiniMax-M3.1-Flash", "MiniMax-M4"]);
+    expect(catalog.models.map(({ id }) => id)).toEqual([
+      "MiniMax-M3",
+      "MiniMax-M3.1-Flash",
+      "MiniMax-M4",
+      "MiniMax-M4-Highspeed",
+      "DeepSeek-Flash",
+    ]);
     expect(catalog.models.find(({ id }) => id === "MiniMax-M4")).toEqual({
       id: "MiniMax-M4",
       name: "MiniMax-M4",
@@ -309,6 +315,52 @@ describe("static model imports", () => {
       },
       reasoning_options: [
         { type: "effort", values: ["low", "medium", "high", "xhigh", "max"] },
+      ],
+    });
+
+    // M4-Highspeed shares every M4 limit and control per the Compare Models
+    // matrix and the API references (~2-3x output speed is not a descriptor field).
+    expect(catalog.models.find(({ id }) => id === "MiniMax-M4-Highspeed")).toEqual({
+      id: "MiniMax-M4-Highspeed",
+      name: "MiniMax-M4-Highspeed",
+      architecture: {
+        input_modalities: ["text", "image", "video"],
+        output_modalities: ["text"],
+      },
+      context_length: 1000000,
+      top_provider: { max_completion_tokens: 262144 },
+      reasoning: {
+        mandatory: true,
+        default_enabled: true,
+        supported_efforts: ["low", "medium", "high", "xhigh", "max"],
+        default_effort: "max",
+      },
+      reasoning_options: [
+        { type: "effort", values: ["low", "medium", "high", "xhigh", "max"] },
+      ],
+    });
+
+    // DeepSeek-Flash is the DeepSeek V4.1 Flash (1214) third-party model:
+    // toggleable thinking on by default, effort default high, no documented
+    // aliases; "none" disables thinking and is expressed by the toggle.
+    expect(catalog.models.find(({ id }) => id === "DeepSeek-Flash")).toEqual({
+      id: "DeepSeek-Flash",
+      name: "DeepSeek-Flash",
+      architecture: {
+        input_modalities: ["text", "image"],
+        output_modalities: ["text"],
+      },
+      context_length: 1000000,
+      top_provider: { max_completion_tokens: 393216 },
+      reasoning: {
+        mandatory: false,
+        default_enabled: true,
+        supported_efforts: ["low", "medium", "high", "xhigh", "max"],
+        default_effort: "high",
+      },
+      reasoning_options: [
+        { type: "effort", values: ["low", "medium", "high", "xhigh", "max"] },
+        { type: "toggle" },
       ],
     });
   });
@@ -366,8 +418,8 @@ describe("static model imports", () => {
   });
 
   it("tracks the audited source row count", () => {
-    expect(source.row_count).toBe(207);
-    expect(source.models).toHaveLength(207);
+    expect(source.row_count).toBe(210);
+    expect(source.models).toHaveLength(210);
   });
 
   it("uses official NIM endpoint ceilings and explicit compatible supplements", () => {

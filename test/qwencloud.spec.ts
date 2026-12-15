@@ -35,6 +35,7 @@ const membership: Readonly<Record<string, string[]>> = {
     "deepseek-v4-pro-0813",
     "deepseek-v4.1-flash",
     "deepseek-v4.1-flash-1017",
+    "deepseek-v4.1-flash-1214",
     "glm-5.2",
     "glm-5.3",
     "glm-5.4",
@@ -53,6 +54,7 @@ const membership: Readonly<Record<string, string[]>> = {
     "deepseek-v4-pro-0813",
     "deepseek-v4.1-flash",
     "deepseek-v4.1-flash-1017",
+    "deepseek-v4.1-flash-1214",
     "glm-5",
     "glm-5.1",
     "glm-5.2",
@@ -79,6 +81,7 @@ const membership: Readonly<Record<string, string[]>> = {
     "deepseek-v4-pro-0813",
     "deepseek-v4.1-flash",
     "deepseek-v4.1-flash-1017",
+    "deepseek-v4.1-flash-1214",
     "glm-5.1",
     "glm-5.2",
     "glm-5.2-fast-preview",
@@ -144,6 +147,7 @@ const membership: Readonly<Record<string, string[]>> = {
     "deepseek-v4-pro-0813",
     "deepseek-v4.1-flash",
     "deepseek-v4.1-flash-1017",
+    "deepseek-v4.1-flash-1214",
     "glm-5",
     "glm-5.1",
     "glm-5.2",
@@ -206,6 +210,7 @@ const membership: Readonly<Record<string, string[]>> = {
     "deepseek-v4-pro-0813",
     "deepseek-v4.1-flash",
     "deepseek-v4.1-flash-1017",
+    "deepseek-v4.1-flash-1214",
     "glm-5.1",
     "glm-5.2",
     "glm-5.3",
@@ -253,6 +258,7 @@ const membership: Readonly<Record<string, string[]>> = {
     "deepseek-v4-pro-0813",
     "deepseek-v4.1-flash",
     "deepseek-v4.1-flash-1017",
+    "deepseek-v4.1-flash-1214",
     "glm-5.2",
     "glm-5.3",
     "glm-5.4",
@@ -286,6 +292,7 @@ const membership: Readonly<Record<string, string[]>> = {
     "deepseek-v4-pro-0813",
     "deepseek-v4.1-flash",
     "deepseek-v4.1-flash-1017",
+    "deepseek-v4.1-flash-1214",
     "glm-5.1",
     "glm-5.3",
     "glm-5.4",
@@ -316,6 +323,7 @@ const membership: Readonly<Record<string, string[]>> = {
     "deepseek-v4-pro-0813",
     "deepseek-v4.1-flash",
     "deepseek-v4.1-flash-1017",
+    "deepseek-v4.1-flash-1214",
     "glm-5.1",
     "glm-5.2",
     "glm-5.3",
@@ -569,6 +577,54 @@ describe("QwenCloud providers", () => {
       expect(byId(models, "glm-5.4"), label).toEqual(glm54Expected);
     }
 
+    // deepseek-v4.1-flash-1214 mirrors the 1017 snapshot per the chat API
+    // reference: default high, low/high/max, documented aliases; thinking_budget
+    // is unsupported (guide parameter table "-"), so no budget option.
+    const deepseek1214 = byId(paygApSoutheast1Models, "deepseek-v4.1-flash-1214");
+    expect(deepseek1214).toEqual({
+      id: "deepseek-v4.1-flash-1214",
+      name: "deepseek-v4.1-flash-1214",
+      architecture: {
+        input_modalities: ["text", "image"],
+        output_modalities: ["text"],
+      },
+      context_length: 1000000,
+      top_provider: { max_completion_tokens: 393216 },
+      reasoning: {
+        mandatory: false,
+        default_enabled: true,
+        supported_efforts: ["low", "high", "max"],
+        default_effort: "high",
+      },
+      reasoning_options: [
+        {
+          type: "effort",
+          values: ["low", "high", "max"],
+          aliases: { minimal: "low", medium: "high", xhigh: "high", ultra: "max" },
+        },
+        { type: "toggle" },
+      ],
+    });
+
+    // Both Token Plans carry the shared descriptor; the standalone Alibaba copy
+    // follows the Token Plan slim rows (384000 ceiling, no invented default/aliases).
+    for (const [label, models] of [
+      ["qwencloud-token-plan-personal", personalModels],
+      ["qwencloud-token-plan-team", teamModels],
+    ] as const) {
+      expect(byId(models, "deepseek-v4.1-flash-1214"), label).toEqual(deepseek1214);
+    }
+    const alibaba1214 = byId(alibabaModels, "deepseek-v4.1-flash-1214");
+    expect(alibaba1214).toEqual({
+      ...deepseek1214,
+      top_provider: { max_completion_tokens: 384000 },
+      reasoning: { ...deepseek1214!.reasoning, default_effort: null },
+      reasoning_options: [
+        { type: "effort", values: ["low", "high", "max"] },
+        { type: "toggle" },
+      ],
+    });
+
     const glm52 = byId(paygApSoutheast1Models, "glm-5.2");
     expect(glm52?.reasoning.default_effort).toBeNull();
 
@@ -634,14 +690,14 @@ interface WorkerModel {
 
 // Published catalog sizes; must stay in sync with the modules above.
 const expectedCounts: Readonly<Record<string, number>> = {
-  "qwencloud-token-plan-personal": 14,
-  "qwencloud-token-plan-team": 21,
-  "qwencloud-payg-ap-southeast-1": 63,
-  "qwencloud-payg-cn-beijing": 61,
-  "qwencloud-payg-eu-central-1": 45,
-  "qwencloud-payg-cn-hongkong": 29,
-  "qwencloud-payg-ap-northeast-1": 27,
-  "qwencloud-payg-us-east-1": 46,
+  "qwencloud-token-plan-personal": 15,
+  "qwencloud-token-plan-team": 22,
+  "qwencloud-payg-ap-southeast-1": 64,
+  "qwencloud-payg-cn-beijing": 62,
+  "qwencloud-payg-eu-central-1": 46,
+  "qwencloud-payg-cn-hongkong": 30,
+  "qwencloud-payg-ap-northeast-1": 28,
+  "qwencloud-payg-us-east-1": 47,
 };
 
 describe("QwenCloud worker endpoints", () => {
