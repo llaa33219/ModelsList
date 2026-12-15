@@ -143,7 +143,11 @@ function expectedRows(slug: string): SourceRow[] {
 }
 
 function exposedModelId(slug: string, sourceId: string): string {
-  if ((slug === "kimi" || slug === "kimi-code-plan") && sourceId.startsWith("kimi-")) {
+  if (
+    (slug === "kimi" || slug === "kimi-code-plan") &&
+    sourceId.startsWith("kimi-") &&
+    !sourceId.startsWith("kimi-for-coding")
+  ) {
     return sourceId.slice("kimi-".length);
   }
   return sourceId;
@@ -199,7 +203,7 @@ describe("static model imports", () => {
     }
   });
 
-  it("uses callable Kimi model IDs without the kimi- prefix", () => {
+  it("uses callable Kimi model IDs, keeping kimi- on the for-coding models", () => {
     const catalog = modelCatalogs.kimi;
     expect(catalog.type).toBe("static");
     if (catalog.type !== "static") return;
@@ -219,8 +223,8 @@ describe("static model imports", () => {
       "k3-256k",
       "k3.1-pro",
       "k3.1-pro-highspeed",
-      "for-coding",
-      "for-coding-highspeed",
+      "kimi-for-coding",
+      "kimi-for-coding-highspeed",
     ]);
   });
 
