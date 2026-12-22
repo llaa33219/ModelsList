@@ -157,6 +157,44 @@ export const models: ModelDescriptor[] = [
     ]
   },
   {
+    "id": "k3.2-flash",
+    "name": "k3.2-flash",
+    "architecture": {
+      "input_modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output_modalities": [
+        "text"
+      ]
+    },
+    "context_length": 1048576,
+    "top_provider": {
+      "max_completion_tokens": 131072
+    },
+    "reasoning": {
+      "mandatory": true,
+      "default_enabled": true,
+      "supported_efforts": [
+        "low",
+        "high",
+        "max"
+      ],
+      "default_effort": "high"
+    },
+    "reasoning_options": [
+      {
+        "type": "effort",
+        "values": [
+          "low",
+          "high",
+          "max"
+        ]
+      }
+    ]
+  },
+  {
     "id": "kimi-for-coding",
     "name": "kimi-for-coding",
     "architecture": {

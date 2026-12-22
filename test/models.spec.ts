@@ -23,12 +23,12 @@ describe("model catalogs", () => {
     );
   });
 
-  it("contains 411 confirmed static models split by provider", () => {
+  it("contains 412 confirmed static models split by provider", () => {
     const staticCatalogs = Object.values(modelCatalogs).filter(
       (catalog) => catalog.type === "static",
     );
     expect(staticCatalogs).toHaveLength(22);
-    expect(staticCatalogs.flatMap((catalog) => catalog.models)).toHaveLength(411);
+    expect(staticCatalogs.flatMap((catalog) => catalog.models)).toHaveLength(412);
   });
 
   it("returns complete OpenRouter model metadata", async () => {

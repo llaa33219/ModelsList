@@ -223,6 +223,7 @@ describe("static model imports", () => {
       "k3-256k",
       "k3.1-pro",
       "k3.1-pro-highspeed",
+      "k3.2-flash",
       "kimi-for-coding",
       "kimi-for-coding-highspeed",
     ]);
@@ -422,8 +423,8 @@ describe("static model imports", () => {
   });
 
   it("tracks the audited source row count", () => {
-    expect(source.row_count).toBe(210);
-    expect(source.models).toHaveLength(210);
+    expect(source.row_count).toBe(211);
+    expect(source.models).toHaveLength(211);
   });
 
   it("uses official NIM endpoint ceilings and explicit compatible supplements", () => {
