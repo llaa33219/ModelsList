@@ -1,3 +1,7 @@
+> **This repository is a mirror.**
+> The original repository is [llaa33219/ModelsList on GitLab](https://gitlab.com/llaa33219/ModelsList).
+> Issues, pull requests, and releases are handled there. This copy is synchronised from GitLab automatically, and anything pushed here is overwritten.
+
 # AI Provider Directory
 
 A minimal Cloudflare Worker that returns a hard-coded list of AI providers and OpenAI-compatible model catalogs. There is no database or HTML interface. Provider metadata requests are local; automatic model catalogs fetch their designated public upstream sources.
