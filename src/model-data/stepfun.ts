@@ -144,5 +144,47 @@ export const models: ModelDescriptor[] = [
         ]
       }
     ]
+  },
+  {
+    "id": "step-5",
+    "name": "step-5",
+    "architecture": {
+      "input_modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "output_modalities": [
+        "text"
+      ]
+    },
+    "context_length": 1000000,
+    "top_provider": {
+      "max_completion_tokens": 65536
+    },
+    "reasoning": {
+      "mandatory": true,
+      "default_enabled": true,
+      "supported_efforts": [
+        "low",
+        "medium",
+        "high",
+        "xhigh",
+        "max"
+      ],
+      "default_effort": null
+    },
+    "reasoning_options": [
+      {
+        "type": "effort",
+        "values": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ]
+      }
+    ]
   }
 ];

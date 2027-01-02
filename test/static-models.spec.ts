@@ -422,9 +422,78 @@ describe("static model imports", () => {
     });
   });
 
+  it("registers step-5 in the StepFun catalog", () => {
+    const catalog = modelCatalogs.stepfun;
+    expect(catalog.type).toBe("static");
+    if (catalog.type !== "static") return;
+    expect(catalog.models.map(({ id }) => id)).toEqual([
+      "step-3.5-flash",
+      "step-3.5-flash-2603",
+      "step-3.7-flash",
+      "step-5-preview",
+      "step-5",
+    ]);
+    expect(catalog.models.find(({ id }) => id === "step-5")).toEqual({
+      id: "step-5",
+      name: "step-5",
+      architecture: {
+        input_modalities: ["text", "image", "video"],
+        output_modalities: ["text"],
+      },
+      context_length: 1000000,
+      top_provider: { max_completion_tokens: 65536 },
+      reasoning: {
+        mandatory: true,
+        default_enabled: true,
+        supported_efforts: ["low", "medium", "high", "xhigh", "max"],
+        default_effort: null,
+      },
+      reasoning_options: [
+        { type: "effort", values: ["low", "medium", "high", "xhigh", "max"] },
+      ],
+    });
+  });
+
+  it("registers step-5 and retires step-5-preview on Step Plan", () => {
+    const catalog = modelCatalogs["step-plan"];
+    expect(catalog.type).toBe("static");
+    if (catalog.type !== "static") return;
+    expect(catalog.models.map(({ id }) => id)).toEqual([
+      "step-3.5-flash",
+      "step-3.5-flash-2603",
+      "step-3.7-flash",
+      "step-5",
+      "step-router-v1",
+    ]);
+    expect(catalog.models.find(({ id }) => id === "step-5")).toEqual({
+      id: "step-5",
+      name: "step-5",
+      architecture: {
+        input_modalities: ["text", "image", "video"],
+        output_modalities: ["text"],
+      },
+      context_length: 1000000,
+      top_provider: { max_completion_tokens: 65536 },
+      reasoning: {
+        mandatory: true,
+        default_enabled: true,
+        supported_efforts: ["low", "medium", "high", "xhigh", "max"],
+        default_effort: null,
+      },
+      reasoning_options: [
+        { type: "effort", values: ["low", "medium", "high", "xhigh", "max"] },
+      ],
+    });
+    const row = source.models.find(
+      (candidate) =>
+        candidate.공급자 === "Step Plan" && candidate["모델 ID"] === "step-5-preview",
+    );
+    expect(row?.상태).toBe("지원 종료");
+  });
+
   it("tracks the audited source row count", () => {
-    expect(source.row_count).toBe(211);
-    expect(source.models).toHaveLength(211);
+    expect(source.row_count).toBe(213);
+    expect(source.models).toHaveLength(213);
   });
 
   it("uses official NIM endpoint ceilings and explicit compatible supplements", () => {

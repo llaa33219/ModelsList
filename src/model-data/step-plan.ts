@@ -108,8 +108,8 @@ export const models: ModelDescriptor[] = [
     ]
   },
   {
-    "id": "step-5-preview",
-    "name": "step-5-preview",
+    "id": "step-5",
+    "name": "step-5",
     "architecture": {
       "input_modalities": [
         "text",
@@ -130,7 +130,9 @@ export const models: ModelDescriptor[] = [
       "supported_efforts": [
         "low",
         "medium",
-        "high"
+        "high",
+        "xhigh",
+        "max"
       ],
       "default_effort": null
     },
@@ -140,7 +142,9 @@ export const models: ModelDescriptor[] = [
         "values": [
           "low",
           "medium",
-          "high"
+          "high",
+          "xhigh",
+          "max"
         ]
       }
     ]
